@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArtiConnect - Tableau de bord Artisan</title>
+    <!-- Use url_for for static CSS files -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/dashboard.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/dashboard-header.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/artisan-header-fix.css') }}"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Modak Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Modak&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="dashboard-body">
+    <header class="dashboard-header">
+      <div class="container">
+        <div class="header__logo">
+          <!-- Use url_for for internal link -->
+          <a href="{{ url_for('index') }}">
+            <span class="logo__text">ArtiConnect</span>
+          </a>
+        </div>
+        <nav class="header__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#how-it-works" class="nav__link"
+                >Comment ça marche</a
+              >
+            </li>
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#artisans" class="nav__link"
+                >Pour les artisans</a
+              >
+            </li>
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#clients" class="nav__link"
+                >Pour les clients</a
+              >
+            </li>
+            <!-- Dynamic nav items (like Tableau de bord) will be added here by main.js -->
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <!-- Actions dynamically populated by js/main.js -->
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <ul class="nav-menu">
+            <li class="nav-item active">
+              <!-- Use url_for for internal link -->
+              <a
+                href="{{ url_for('artisan_dashboard_page') }}"
+                class="nav-link"
+              >
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Tableau de bord</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('artisan_orders_page') }}" class="nav-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Commandes</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('artisan_products_page') }}" class="nav-link">
+                <i class="fas fa-box"></i>
+                <span>Mes produits</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a
+                href="{{ url_for('artisan_inventory_page') }}"
+                class="nav-link"
+              >
+                <i class="fas fa-warehouse"></i>
+                <span>Inventaire</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a
+                href="{{ url_for('artisan_sales_report_page') }}"
+                class="nav-link"
+              >
+                <i class="fas fa-chart-line"></i>
+                <span>Rapport de ventes</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('artisan_profile_page') }}" class="nav-link">
+                <i class="fas fa-user-circle"></i>
+                <span>Mon profil</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-footer-content">
+            <!-- Artisan status removed previously -->
+          </div>
+        </div>
+      </aside>
+
+      <main class="dashboard-content">
+        <div class="page-header">
+          <h1>Tableau de bord</h1>
+        </div>
+
+        <div class="stats-cards">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <h3>Chiffre d'affaires</h3>
+              <div class="stat-card-icon revenue">
+                <i class="fas fa-dollar-sign"></i>
+              </div>
+            </div>
+            <div class="stat-card-value">Chargement...</div>
+            <div class="stat-card-comparison">
+              <!-- Comparison data will be added by JS if available -->
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <h3>Commandes</h3>
+              <div class="stat-card-icon orders">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+            </div>
+            <div class="stat-card-value">Chargement...</div>
+            <div class="stat-card-comparison">
+              <!-- Comparison data will be added by JS if available -->
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <h3>Produits vendus</h3>
+              <div class="stat-card-icon customers">
+                <i class="fas fa-box-open"></i>
+              </div>
+            </div>
+            <div class="stat-card-value">Chargement...</div>
+            <div class="stat-card-comparison">
+              <!-- Comparison data will be added by JS if available -->
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <h3>Produits en ligne</h3>
+              <div class="stat-card-icon rating">
+                <i class="fas fa-tags"></i>
+              </div>
+            </div>
+            <div class="stat-card-value">Chargement...</div>
+            <div class="stat-card-comparison">
+              <!-- Comparison data will be added by JS if available -->
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card recent-orders">
+            <div class="card-header">
+              <h2>Commandes récentes</h2>
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('artisan_orders_page') }}" class="view-all"
+                >Voir tout</a
+              >
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Produit</th>
+                      <th>Date</th>
+                      <th>Statut</th>
+                      <th>Montant</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Order rows will be populated by js/artisan_dashboard.js -->
+                    <tr>
+                      <td colspan="5">Chargement des commandes récentes...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card quick-actions">
+          <div class="card-header">
+            <h2>Actions rapides</h2>
+          </div>
+          <div class="card-body">
+            <div class="actions-grid">
+              <!-- Use url_for for internal links -->
+              <a
+                href="{{ url_for('artisan_add_product_page') }}"
+                class="action-item"
+              >
+                <div class="action-icon">
+                  <i class="fas fa-plus"></i>
+                </div>
+                <h4>Ajouter un produit</h4>
+              </a>
+              <a
+                href="{{ url_for('artisan_orders_page', filter='new') }}"
+                class="action-item"
+              >
+                <!-- Assuming filter param -->
+                <div class="action-icon">
+                  <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h4>Gérer les commandes</h4>
+              </a>
+              <a
+                href="{{ url_for('artisan_inventory_page') }}"
+                class="action-item"
+              >
+                <div class="action-icon">
+                  <i class="fas fa-boxes"></i>
+                </div>
+                <h4>Mettre à jour le stock</h4>
+              </a>
+              <a
+                href="{{ url_for('artisan_sales_report_page') }}"
+                class="action-item"
+              >
+                <div class="action-icon">
+                  <i class="fas fa-chart-pie"></i>
+                </div>
+                <h4>Voir les statistiques</h4>
+              </a>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Use url_for for static JS files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/artisan_common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/artisan_dashboard.js') }}"></script>
+  </body>
+</html>

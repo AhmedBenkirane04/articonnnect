@@ -1,0 +1,46 @@
+/* ===== ARTISAN HEADER FIX STYLES ===== */
+
+/* Add spacing after the logo */
+.dashboard-header .header__logo {
+  margin-right: 30px; /* Adjust this value as needed */
+}
+
+/* Ensure header actions are visible */
+.dashboard-header .header__actions {
+  display: flex !important;
+  visibility: visible !important;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  min-width: 200px; /* Ensure there's enough space */
+}
+
+/* Fix button styles in header */
+.dashboard-header .header__actions .btn {
+  display: inline-block !important;
+  visibility: visible !important;
+  margin-left: 10px;
+  opacity: 1 !important;
+  z-index: 100;
+  position: relative;
+}
+
+/* Make sure the logo doesn't crowd the header on small screens */
+@media (max-width: 768px) {
+  .dashboard-header .header__logo {
+    max-width: 150px;
+  }
+
+  .dashboard-header .container {
+    justify-content: space-between;
+    padding: 0 10px;
+  }
+
+  /* Stack buttons vertically on very small screens */
+  @media (max-width: 480px) {
+    .dashboard-header .header__actions {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+  }
+}

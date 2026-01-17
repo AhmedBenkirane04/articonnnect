@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArtiConnect - Ajouter un Produit</title>
+    <!-- Use url_for for static CSS files -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/dashboard.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/product-form.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/artisan-header-fix.css') }}"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Modak Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Modak&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="dashboard-body">
+    <header class="dashboard-header">
+      <div class="container">
+        <div class="header__logo">
+          <!-- Use url_for for internal link -->
+          <a href="{{ url_for('index') }}">
+            <!-- Use url_for for static image -->
+            <span class="logo__text">ArtiConnect</span>
+          </a>
+        </div>
+        <nav class="header__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#how-it-works" class="nav__link"
+                >Comment ça marche</a
+              >
+            </li>
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#artisans" class="nav__link"
+                >Pour les artisans</a
+              >
+            </li>
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#clients" class="nav__link"
+                >Pour les clients</a
+              >
+            </li>
+            <!-- Dynamic nav items (like Tableau de bord) will be added here by main.js -->
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <!-- Actions dynamically populated by js/main.js -->
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a
+                href="{{ url_for('artisan_dashboard_page') }}"
+                class="nav-link"
+              >
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Tableau de bord</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('artisan_orders_page') }}" class="nav-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Commandes</span>
+              </a>
+            </li>
+            <li class="nav-item active">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('artisan_products_page') }}" class="nav-link">
+                <i class="fas fa-box"></i>
+                <span>Mes produits</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a
+                href="{{ url_for('artisan_inventory_page') }}"
+                class="nav-link"
+              >
+                <i class="fas fa-warehouse"></i>
+                <span>Inventaire</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a
+                href="{{ url_for('artisan_sales_report_page') }}"
+                class="nav-link"
+              >
+                <i class="fas fa-chart-line"></i>
+                <span>Rapport de ventes</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('artisan_profile_page') }}" class="nav-link">
+                <i class="fas fa-user-circle"></i>
+                <span>Mon profil</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-footer-content"></div>
+        </div>
+      </aside>
+
+      <main class="dashboard-content">
+        <div class="page-header">
+          <div class="breadcrumb">
+            <!-- Use url_for for internal link -->
+            <a href="{{ url_for('artisan_products_page') }}">Mes produits</a>
+            <span class="separator"><i class="fas fa-chevron-right"></i></span>
+            <span class="current">Ajouter un produit</span>
+          </div>
+          <h1>Ajouter un nouveau produit</h1>
+        </div>
+
+        <div class="product-form-container">
+          <form id="product-form" class="product-form">
+            <div class="form-tabs">
+              <button type="button" class="tab-btn active" data-tab="general">
+                Général
+              </button>
+              <button type="button" class="tab-btn" data-tab="images">
+                Images
+              </button>
+              <button type="button" class="tab-btn" data-tab="details">
+                Détails
+              </button>
+              <button type="button" class="tab-btn" data-tab="price-inventory">
+                Prix & Inventaire
+              </button>
+            </div>
+
+            <div class="form-content">
+              <!-- Onglet Général -->
+              <div class="tab-content active" id="general-content">
+                <div class="form-group">
+                  <label for="product-name" class="form-label required"
+                    >Nom du produit</label
+                  >
+                  <input
+                    type="text"
+                    id="product-name"
+                    name="name"
+                    class="form-control"
+                    required
+                  />
+                  <small class="form-text"
+                    >Nom clair et descriptif, 70 caractères max. Le titre
+                    apparaîtra dans les résultats de recherche.</small
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="product-description" class="form-label required"
+                    >Description</label
+                  >
+                  <textarea
+                    id="product-description"
+                    name="description"
+                    class="form-control rich-editor"
+                    rows="6"
+                    required
+                  ></textarea>
+                  <small class="form-text"
+                    >Décrivez votre produit en détail. Incluez les
+                    caractéristiques, matériaux, dimensions et toute autre
+                    information pertinente.</small
+                  >
+                </div>
+                <div class="form-row">
+                  <div class="form-group half">
+                    <label for="product-category" class="form-label required"
+                      >Catégorie principale</label
+                    >
+                    <select
+                      id="product-category"
+                      name="category"
+                      class="form-control"
+                      required
+                    >
+                      <option value="">Sélectionner une catégorie</option>
+                      <!-- Options will be populated by JS -->
+                    </select>
+                  </div>
+                </div>
+                <div class="tab-navigation">
+                  <button
+                    type="button"
+                    class="btn btn--outline"
+                    id="cancel-product-general"
+                  >
+                    Annuler
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn--primary btn-next"
+                    data-next-tab="images"
+                  >
+                    Suivant <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Onglet Images -->
+              <div class="tab-content" id="images-content">
+                <div class="product-images">
+                  <div class="image-dropzone">
+                    <div class="dropzone-content">
+                      <i class="fas fa-cloud-upload-alt"></i>
+                      <h3>Glissez et déposez vos images ici</h3>
+                      <p>ou</p>
+                      <label for="image-upload" class="btn btn--primary"
+                        >Parcourir</label
+                      >
+                      <input
+                        type="file"
+                        id="image-upload"
+                        multiple
+                        accept="image/*"
+                        class="hidden"
+                      />
+                      <p class="dropzone-instructions">
+                        Formats acceptés: JPG, PNG (Max 5MB par image)
+                      </p>
+                    </div>
+                  </div>
+                  <div class="uploaded-images">
+                    <h3>Images téléchargées</h3>
+                    <p class="image-instructions">
+                      Faites glisser pour réorganiser les images. La première
+                      image sera l'image principale du produit.
+                    </p>
+                    <div class="image-grid" id="uploaded-images-grid">
+                      <!-- Les images téléchargées seront ajoutées ici -->
+                    </div>
+                  </div>
+                  <div class="image-guidelines">
+                    <h3>Conseils pour de bonnes photos</h3>
+                    <ul class="guidelines-list">
+                      <li>
+                        Utilisez un fond neutre pour mettre en valeur votre
+                        produit
+                      </li>
+                      <li>Assurez-vous que votre produit est bien éclairé</li>
+                      <li>Incluez des photos sous différents angles</li>
+                      <li>Montrez les détails et textures importantes</li>
+                      <li>Ajoutez une photo qui montre l'échelle du produit</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="tab-navigation">
+                  <button
+                    type="button"
+                    class="btn btn--outline"
+                    id="cancel-product-images"
+                  >
+                    Annuler
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn--primary btn-next"
+                    data-next-tab="details"
+                  >
+                    Suivant <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Onglet Détails -->
+              <div class="tab-content" id="details-content">
+                <div class="form-section">
+                  <h3 class="section-title">Caractéristiques</h3>
+                  <div class="form-row">
+                    <div class="form-group half">
+                      <label for="product-materials" class="form-label"
+                        >Matériaux</label
+                      >
+                      <input
+                        type="text"
+                        id="product-materials"
+                        name="materials"
+                        class="form-control"
+                      />
+                      <small class="form-text"
+                        >Ex: Chêne massif, Cuir végétal, Coton bio, etc.</small
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-navigation">
+                  <button
+                    type="button"
+                    class="btn btn--outline"
+                    id="cancel-product-details"
+                  >
+                    Annuler
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn--primary btn-next"
+                    data-next-tab="price-inventory"
+                  >
+                    Suivant <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+              <!-- Onglet Prix & Inventaire -->
+              <div class="tab-content" id="price-inventory-content">
+                <div class="form-section">
+                  <h3 class="section-title">Tarification</h3>
+                  <div class="form-row">
+                    <div class="form-group half">
+                      <label for="product-price" class="form-label required"
+                        >Prix (CAD)</label
+                      >
+                      <input
+                        type="number"
+                        id="product-price"
+                        name="price"
+                        class="form-control"
+                        step="0.01"
+                        min="0.01"
+                        required
+                        placeholder="Ex: 49.99"
+                      />
+                      <small class="form-text"
+                        >Le prix de vente de votre produit.</small
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="form-section">
+                  <h3 class="section-title">Inventaire</h3>
+                  <div class="form-row">
+                    <div class="form-group half">
+                      <label for="product-stock" class="form-label required"
+                        >Quantité en stock</label
+                      >
+                      <input
+                        type="number"
+                        id="product-stock"
+                        name="stock_quantity"
+                        class="form-control"
+                        min="0"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Actions moved outside form-content -->
+            <div class="form-actions" style="display: none">
+              <!-- Initially hidden -->
+              <button
+                type="button"
+                class="btn btn--outline"
+                id="cancel-product"
+              >
+                Annuler
+              </button>
+              <button type="submit" class="btn btn--primary">
+                Ajouter le produit
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <!-- Use url_for for static JS files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/product_form.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArtiConnect - Table basse en chêne massif</title>
+    <!-- Use url_for for static CSS files -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/product_detail.css') }}"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+      <!--
+      Added
+      missing
+      rel
+      --
+    />
+    />
+    <!-- Modak Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Modak&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="header__logo">
+          <!-- Use url_for for internal link -->
+          <a href="{{ url_for('index') }}">
+            <span class="logo__text">ArtiConnect</span>
+          </a>
+        </div>
+        <nav class="header__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#how-it-works" class="nav__link"
+                >Comment ça marche</a
+              >
+            </li>
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#artisans" class="nav__link"
+                >Pour les artisans</a
+              >
+            </li>
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#clients" class="nav__link"
+                >Pour les clients</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <!-- Actions dynamically populated by js/main.js -->
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="product-detail-page">
+      <div class="container">
+        <div class="breadcrumb">
+          <!-- Use url_for for internal link -->
+          <a href="{{ url_for('products_page') }}">Produits</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <!-- Category link needs dynamic update via JS or template context -->
+          <a href="{{ url_for('products_page') }}" id="category-link"
+            >Chargement...</a
+          >
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <span class="current" id="product-breadcrumb-name"
+            >Chargement...</span
+          >
+        </div>
+
+        <div class="product-detail">
+          <div class="product-gallery">
+            <div class="main-image">
+              <!-- Use url_for for static image placeholder -->
+              <img
+                src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+                alt="Image du produit"
+                id="main-product-image"
+              />
+            </div>
+            <div class="thumbnail-gallery" id="product-thumbnails">
+              <!-- Product thumbnails will be dynamically populated here -->
+            </div>
+          </div>
+
+          <div class="product-info">
+            <h1 class="product-title" id="product-title">Chargement...</h1>
+            <div class="product-meta">
+              <div class="artisan-info">
+                <span class="by-artisan"
+                  >Par
+                  <!-- Artisan profile link needs dynamic update via JS or template context -->
+                  <span id="artisan-name">Chargement...</span></span
+                >
+              </div>
+            </div>
+            <div class="product-price" id="product-price">Chargement...</div>
+            <div class="product-availability" id="product-availability">
+              <i class="fas fa-spinner fa-spin"></i> Vérification du stock...
+            </div>
+            <div class="product-short-description">
+              <p id="product-description">
+                Chargement de la description du produit...
+              </p>
+            </div>
+            <div class="product-actions">
+              <div class="quantity-selector">
+                <button class="quantity-btn minus">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <input
+                  type="number"
+                  value="1"
+                  min="1"
+                  max="3"
+                  class="quantity-input"
+                />
+                <button class="quantity-btn plus">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+              <button class="btn btn--primary btn--large add-to-cart">
+                <i class="fas fa-shopping-cart"></i> Ajouter au panier
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description, specifications, and artisan sections removed -->
+
+        <!-- Related products section removed -->
+      </div>
+    </main>
+
+    <!-- Footer would typically go here -->
+
+    <!-- Use url_for for static JS files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/product_detail.js') }}"></script>
+  </body>
+</html>

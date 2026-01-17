@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Détails de la Commande - ArtiConnect</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/order_detail.css') }}"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Modak&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="header__logo">
+          <a href="{{ url_for('index') }}">
+            <span class="logo__text">ArtiConnect</span>
+          </a>
+        </div>
+        <nav class="header__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#how-it-works" class="nav__link"
+                >Comment ça marche</a
+              >
+            </li>
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#artisans" class="nav__link"
+                >Pour les artisans</a
+              >
+            </li>
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#clients" class="nav__link"
+                >Pour les clients</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <!-- Actions dynamically populated by js/main.js -->
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container order-detail-container">
+      <h1>Détails de la Commande</h1>
+
+      <!-- Placeholder for order details -->
+      <div class="order-summary card">
+        <h2>Récapitulatif</h2>
+        <p>
+          <strong>Numéro de Commande :</strong> #{{ order.id | default('N/A') }}
+        </p>
+        <p>
+          <strong>Date :</strong> {{ order.date_commande | default('N/A') }}
+        </p>
+        <p>
+          <strong>Statut :</strong>
+          <span
+            class="status-badge status-{{ order.statut | lower | replace(' ', '-') | default('inconnu') }}"
+            ><i class="fas fa-circle-check me-1"></i> {{ order.statut |
+            default('Inconnu') }}</span
+          >
+        </p>
+        <p>
+          <strong>Total :</strong> {{ order.montant_total | default('0.00') |
+          format_price }}
+        </p>
+      </div>
+
+      <div class="order-items card">
+        <h2>Articles Commandés</h2>
+        {% if order['items'] %}
+        <ul class="item-list">
+          {% for item in order['items'] %}
+          <li class="item">
+            <img
+              src="{{ item.image_url | default(url_for('static', filename='images/placeholder.png')) }}"
+              alt="{{ item.nom | default('Article') }}"
+              class="item-image"
+            />
+            <div class="item-info">
+              <p class="item-name">
+                {{ item.nom | default('Article sans nom') }}
+              </p>
+              <p class="item-artisan">
+                <i class="fas fa-user-circle"></i> Vendu par : {{
+                item.artisan_nom | default('Artisan inconnu') }}
+              </p>
+              <p class="item-quantity">
+                <i class="fas fa-cubes"></i> Quantité : {{ item.quantite |
+                default(1) }}
+              </p>
+            </div>
+            <p class="item-price">
+              {{ item.prix_unitaire | default(0) | format_price }}
+            </p>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>Aucun article trouvé pour cette commande.</p>
+        {% endif %}
+      </div>
+
+      <div class="order-shipping card">
+        <h2>Adresse de Livraison</h2>
+        {% if order.adresse_livraison %}
+        <p>
+          <i class="fas fa-map-marker-alt"></i>
+          <!-- Using a single icon -->
+          <span>{{ order.adresse_livraison }}</span>
+          <!-- Display the full text address -->
+        </p>
+        {% else %}
+        <p>Adresse de livraison non disponible.</p>
+        {% endif %}
+      </div>
+
+      <div class="order-actions">
+        <a href="{{ url_for('orders_page') }}" class="btn btn--outline">
+          <i class="fas fa-arrow-left"></i> Retour aux Commandes
+        </a>
+      </div>
+    </main>
+
+    <!-- Footer removed as requested -->
+
+    <!-- Include main JS for header functionality like logout -->
+    <script>
+      // Define API_BASE_URL for main.js (adjust if needed)
+      window.API_BASE_URL = "{{ url_for('index', _external=True) }}api"; // Or adjust based on your setup
+    </script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <!-- Add specific JS for this page if needed later -->
+    <script src="{{ url_for('static', filename='js/order_detail.js') }}"></script>
+  </body>
+</html>

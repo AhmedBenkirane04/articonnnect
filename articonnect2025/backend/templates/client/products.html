@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArtiConnect - Catalogue de Produits</title>
+    <!-- Use url_for for static CSS files -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/products.css') }}"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Modak Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Modak&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="header__logo">
+          <!-- Use url_for for internal link -->
+          <a href="{{ url_for('index') }}">
+            <span class="logo__text">ArtiConnect</span>
+          </a>
+        </div>
+        <nav class="header__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#how-it-works" class="nav__link"
+                >Comment ça marche</a
+              >
+            </li>
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#artisans" class="nav__link"
+                >Pour les artisans</a
+              >
+            </li>
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#clients" class="nav__link"
+                >Pour les clients</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <!-- Actions dynamically populated by js/main.js -->
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="products-page">
+      <div class="container">
+        <div class="products-header">
+          <h1>Découvrez nos créations artisanales</h1>
+          <p>
+            Explorez notre collection de produits authentiques fabriqués à la
+            main par des artisans passionnés.
+          </p>
+        </div>
+        <div class="products-layout">
+          <aside class="filters-sidebar">
+            <div class="filters-header">
+              <h2>Filtres</h2>
+              <button class="clear-filters">Réinitialiser</button>
+            </div>
+            <div class="filter-group" data-filter-group="category">
+              <h3 class="filter-title">Catégories</h3>
+              <div class="filter-categories filter-options">
+                <!-- Injecté dynamiquement par JS -->
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3 class="filter-title">Prix</h3>
+              <div class="filter-options">
+                <div class="price-range">
+                  <div class="price-inputs">
+                    <input
+                      type="number"
+                      id="min-price"
+                      placeholder="Min"
+                      min="0"
+                    />
+                    <span>à</span>
+                    <input
+                      type="number"
+                      id="max-price"
+                      placeholder="Max"
+                      min="0"
+                    />
+                  </div>
+                  <button class="btn btn--small btn--outline price-apply">
+                    Appliquer
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="filter-group" data-filter-group="availability">
+              <h3 class="filter-title">Disponibilité</h3>
+              <div class="filter-dispo filter-options">
+                <!-- Injecté dynamiquement par JS -->
+              </div>
+            </div>
+            <div class="filter-group" data-filter-group="artisan">
+              <h3 class="filter-title">Artisans</h3>
+              <div class="filter-artisans filter-options">
+                <!-- Injecté dynamiquement par JS -->
+              </div>
+              <a href="#" class="see-more">Voir plus d'artisans</a>
+            </div>
+          </aside>
+          <div class="products-content">
+            <div class="products-toolbar">
+              <div class="products-count">
+                <span>158 produits</span>
+              </div>
+              <div class="products-sort">
+                <label for="sort-select">Trier par :</label>
+                <select id="sort-select" class="sort-select">
+                  <option value="recent">Plus récents</option>
+                  <option value="popularity">Popularité</option>
+                  <option value="price-low">Prix croissant</option>
+                  <option value="price-high">Prix décroissant</option>
+                  <option value="name-az">Nom (A-Z)</option>
+                  <option value="name-za">Nom (Z-A)</option>
+                </select>
+              </div>
+              <div class="view-options">
+                <button class="view-option view-grid active">
+                  <i class="fas fa-th-large"></i>
+                </button>
+                <button class="view-option view-list">
+                  <i class="fas fa-list"></i>
+                </button>
+              </div>
+            </div>
+            <div class="products-grid">
+              <!-- Product cards will be dynamically injected here by js/product.js -->
+            </div>
+            <!-- Pagination would go here -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer would typically go here -->
+    <!-- Load scripts in sequential order -->
+    <!-- Use url_for for static JS files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/product.js') }}"></script>
+  </body>
+</html>

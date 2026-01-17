@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArtiConnect - Profil Artisan</title>
+    <!-- Use url_for for static CSS files -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/dashboard.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/artisan-profile.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/artisan-header-fix.css') }}"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Modak Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Modak&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="dashboard-body">
+    <header class="dashboard-header">
+      <div class="container">
+        <div class="header__logo">
+          <!-- Use url_for for internal link -->
+          <a href="{{ url_for('index') }}">
+            <span class="logo__text">ArtiConnect</span>
+          </a>
+        </div>
+        <nav class="header__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#how-it-works" class="nav__link"
+                >Comment ça marche</a
+              >
+            </li>
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#artisans" class="nav__link"
+                >Pour les artisans</a
+              >
+            </li>
+            <li class="nav__item">
+              <a href="{{ url_for('index') }}#clients" class="nav__link"
+                >Pour les clients</a
+              >
+            </li>
+            <!-- Dynamic nav items (like Tableau de bord) will be added here by main.js -->
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <!-- Actions dynamically populated by js/main.js -->
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a
+                href="{{ url_for('artisan_dashboard_page') }}"
+                class="nav-link"
+              >
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Tableau de bord</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('artisan_orders_page') }}" class="nav-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Commandes</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('artisan_products_page') }}" class="nav-link">
+                <i class="fas fa-box"></i>
+                <span>Mes produits</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a
+                href="{{ url_for('artisan_inventory_page') }}"
+                class="nav-link"
+              >
+                <i class="fas fa-warehouse"></i>
+                <span>Inventaire</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <!-- Use url_for for internal link -->
+              <a
+                href="{{ url_for('artisan_sales_report_page') }}"
+                class="nav-link"
+              >
+                <i class="fas fa-chart-line"></i>
+                <span>Rapport de ventes</span>
+              </a>
+            </li>
+            <li class="nav-item active">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('artisan_profile_page') }}" class="nav-link">
+                <i class="fas fa-user-circle"></i>
+                <span>Mon profil</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-footer-content">
+            <!-- Artisan status removed previously -->
+          </div>
+        </div>
+      </aside>
+
+      <main class="dashboard-content">
+        <div class="page-header">
+          <h1>Mon profil</h1>
+        </div>
+
+        <div class="profile-sections">
+          <!-- Section Photo et Informations de Base -->
+          <div class="profile-section">
+            <div class="section-header">
+              <h2>Informations de base</h2>
+              <button class="btn btn--outline btn--small edit-section-btn">
+                Modifier
+              </button>
+            </div>
+            <div class="section-content">
+              <div class="basic-info view-mode">
+                <div class="profile-details">
+                  <div class="info-group">
+                    <label class="info-label">Nom</label>
+                    <p class="info-value profile-name">Chargement...</p>
+                  </div>
+                  <div class="info-group">
+                    <label class="info-label"
+                      >Nom de l'entreprise/atelier</label
+                    >
+                    <p class="info-value profile-business-name">
+                      Chargement...
+                    </p>
+                  </div>
+                  <div class="info-group">
+                    <label class="info-label">Email</label>
+                    <p class="info-value profile-email">Chargement...</p>
+                  </div>
+                  <div class="info-group">
+                    <label class="info-label">Catégorie principale</label>
+                    <p class="info-value profile-main-category">
+                      Chargement...
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="basic-info-form edit-mode hidden">
+                <form id="basic-info-form">
+                  <div class="form-row">
+                    <div class="form-group half">
+                      <label for="first-name" class="form-label">Prénom</label>
+                      <input
+                        type="text"
+                        id="first-name"
+                        name="firstName"
+                        class="form-control"
+                        value="Sophie"
+                      />
+                    </div>
+                    <div class="form-group half">
+                      <label for="last-name" class="form-label">Nom</label>
+                      <input
+                        type="text"
+                        id="last-name"
+                        name="lastName"
+                        class="form-control"
+                        value="Dupont"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="business-name" class="form-label"
+                      >Nom de l'entreprise/atelier</label
+                    >
+                    <input
+                      type="text"
+                      id="business-name"
+                      name="businessName"
+                      class="form-control"
+                      value="Atelier Bois & Âme"
+                    />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group half">
+                      <label for="email" class="form-label">Email</label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        value="sophie.dupont@example.com"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group half">
+                      <label for="main-category" class="form-label"
+                        >Catégorie principale</label
+                      >
+                      <select
+                        id="main-category"
+                        name="mainCategory"
+                        class="form-control"
+                      >
+                        <!-- Options populated by JS -->
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button
+                      type="button"
+                      class="btn btn--outline cancel-edit-btn"
+                    >
+                      Annuler
+                    </button>
+                    <button type="submit" class="btn btn--primary save-btn">
+                      Enregistrer
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <!-- Section Description/Bio -->
+          <div class="profile-section">
+            <div class="section-header">
+              <h2>Description et Bio</h2>
+              <button class="btn btn--outline btn--small edit-section-btn">
+                Modifier
+              </button>
+            </div>
+            <div class="section-content">
+              <div class="bio-info view-mode">
+                <p class="bio-text profile-bio">Chargement...</p>
+                <div class="specialties">
+                  <h3 class="specialties-title">Spécialités</h3>
+                  <div class="tags-container">
+                    <!-- Tags populated by JS -->
+                  </div>
+                </div>
+              </div>
+              <div class="bio-info-form edit-mode hidden">
+                <form id="bio-form">
+                  <div class="form-group">
+                    <label for="bio-text" class="form-label"
+                      >Description/Bio</label
+                    >
+                    <textarea
+                      id="bio-text"
+                      name="bioText"
+                      class="form-control"
+                      rows="6"
+                    >
+Artisan passionnée par le travail du bois depuis plus de 10 ans. Après des études en ébénisterie, j'ai développé mon propre style, mariant techniques traditionnelles et design contemporain. Chaque pièce que je crée raconte une histoire, transformant le bois brut en objets qui allient fonctionnalité et esthétique. Mon atelier est situé au cœur d'un village d'artisans où l'entraide et les échanges nourrissent ma créativité.</textarea
+                    >
+                  </div>
+                  <div class="form-group">
+                    <label for="specialties" class="form-label"
+                      >Spécialités (séparées par des virgules)</label
+                    >
+                    <input
+                      type="text"
+                      id="specialties"
+                      name="specialties"
+                      class="form-control"
+                      value="Mobilier sur mesure, Objets décoratifs, Restauration, Sculpture sur bois"
+                    />
+                    <p class="helper-text">
+                      Ajoutez jusqu'à 5 spécialités pour décrire votre expertise
+                    </p>
+                  </div>
+                  <div class="form-actions">
+                    <button
+                      type="button"
+                      class="btn btn--outline cancel-edit-btn"
+                    >
+                      Annuler
+                    </button>
+                    <button type="submit" class="btn btn--primary save-btn">
+                      Enregistrer
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section Adresse -->
+          <div class="profile-section">
+            <div class="section-header">
+              <h2>Adresse</h2>
+              <button class="btn btn--outline btn--small edit-section-btn">
+                Modifier
+              </button>
+            </div>
+            <div class="section-content">
+              <div class="address-info view-mode">
+                <div class="info-group">
+                  <label class="info-label">Adresse</label>
+                  <p class="info-value">123 Rue des Artisans</p>
+                </div>
+                <div class="info-group">
+                  <label class="info-label">Complément d'adresse</label>
+                  <p class="info-value">Atelier #5</p>
+                </div>
+                <div class="info-group">
+                  <label class="info-label">Ville</label>
+                  <p class="info-value">Lyon</p>
+                </div>
+                <div class="info-group">
+                  <label class="info-label">Code postal</label>
+                  <p class="info-value">69000</p>
+                </div>
+                <div class="info-group">
+                  <label class="info-label">Pays</label>
+                  <p class="info-value">France</p>
+                </div>
+              </div>
+              <div class="address-info-form edit-mode hidden">
+                <form id="address-form">
+                  <div class="form-group">
+                    <label for="street" class="form-label">Adresse</label>
+                    <input
+                      type="text"
+                      id="street"
+                      name="street"
+                      class="form-control"
+                      value="123 Rue des Artisans"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="street2" class="form-label"
+                      >Complément d'adresse</label
+                    >
+                    <input
+                      type="text"
+                      id="street2"
+                      name="street2"
+                      class="form-control"
+                      value="Atelier #5"
+                    />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group half">
+                      <label for="city" class="form-label">Ville</label>
+                      <input
+                        type="text"
+                        id="city"
+                        name="city"
+                        class="form-control"
+                        value="Lyon"
+                      />
+                    </div>
+                    <div class="form-group half">
+                      <label for="postal-code" class="form-label"
+                        >Code postal</label
+                      >
+                      <input
+                        type="text"
+                        id="postal-code"
+                        name="postalCode"
+                        class="form-control"
+                        value="69000"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="country" class="form-label">Pays</label>
+                    <select id="country" name="country" class="form-control">
+                      <option value="france" selected>France</option>
+                      <option value="belgique">Belgique</option>
+                      <option value="suisse">Suisse</option>
+                      <option value="canada">Canada</option>
+                      <option value="autre">Autre</option>
+                    </select>
+                  </div>
+                  <!-- Hidden phone field since it's required by the backend -->
+                  <input type="hidden" id="phone" name="phone" value="" />
+                  <div class="form-actions">
+                    <button
+                      type="button"
+                      class="btn btn--outline cancel-edit-btn"
+                    >
+                      Annuler
+                    </button>
+                    <button type="submit" class="btn btn--primary save-btn">
+                      Enregistrer
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Use url_for for static JS files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard-header.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/artisan_common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/artisan_profile.js') }}"></script>
+  </body>
+</html>

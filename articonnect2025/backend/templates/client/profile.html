@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArtiConnect - Mon Profil</title>
+    <!-- Use url_for for static CSS files -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/profile.css') }}"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Modak&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="header__logo">
+          <!-- Use url_for for internal link -->
+          <a href="{{ url_for('index') }}">
+            <span class="logo__text">ArtiConnect</span>
+          </a>
+        </div>
+        <nav class="header__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#how-it-works" class="nav__link"
+                >Comment ça marche</a
+              >
+            </li>
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#artisans" class="nav__link"
+                >Pour les artisans</a
+              >
+            </li>
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#clients" class="nav__link"
+                >Pour les clients</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <!-- Actions dynamically populated by js/main.js -->
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="profile-page">
+      <div class="container">
+        <div class="client-dashboard">
+          <div class="dashboard-sidebar">
+            <div class="user-info">
+              <div class="user-details">
+                <h3 class="user-name">Chargement...</h3>
+                <p class="user-email">Chargement...</p>
+              </div>
+            </div>
+            <nav class="dashboard-nav">
+              <ul class="dashboard-menu">
+                <li class="dashboard-menu-item active">
+                  <!-- Use url_for for internal link -->
+                  <a
+                    href="{{ url_for('client_profile_page') }}"
+                    class="dashboard-link"
+                  >
+                    <i class="fas fa-user"></i>
+                    <span>Mon profil</span>
+                  </a>
+                </li>
+                <li class="dashboard-menu-item">
+                  <!-- Use url_for for internal link -->
+                  <a href="{{ url_for('orders_page') }}" class="dashboard-link">
+                    <i class="fas fa-box"></i>
+                    <span>Mes commandes</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class="dashboard-content">
+            <div class="content-header">
+              <h1>Mon profil</h1>
+              <p>Gérez vos informations personnelles et préférences</p>
+            </div>
+            <div class="profile-sections">
+              <div class="profile-section">
+                <div class="section-header">
+                  <h2>Informations personnelles</h2>
+                  <button class="btn btn--outline btn--small edit-section-btn">
+                    Modifier
+                  </button>
+                </div>
+                <div class="section-content">
+                  <div class="profile-info view-mode">
+                    <div class="info-group">
+                      <label class="info-label">Prénom</label>
+                      <p class="info-value">Chargement...</p>
+                    </div>
+                    <div class="info-group">
+                      <label class="info-label">Nom</label>
+                      <p class="info-value">Chargement...</p>
+                    </div>
+                    <div class="info-group">
+                      <label class="info-label">Email</label>
+                      <p class="info-value">Chargement...</p>
+                    </div>
+                  </div>
+                  <div class="profile-form edit-mode hidden">
+                    <form id="personal-info-form">
+                      <div class="form-row">
+                        <div class="form-group half">
+                          <label for="first-name" class="form-label"
+                            >Prénom</label
+                          >
+                          <input
+                            type="text"
+                            id="first-name"
+                            name="firstName"
+                            class="form-control"
+                            value=""
+                          />
+                        </div>
+                        <div class="form-group half">
+                          <label for="last-name" class="form-label">Nom</label>
+                          <input
+                            type="text"
+                            id="last-name"
+                            name="lastName"
+                            class="form-control"
+                            value=""
+                          />
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          class="form-control"
+                          value=""
+                        />
+                      </div>
+                      <div class="form-actions">
+                        <button
+                          type="button"
+                          class="btn btn--outline cancel-edit-btn"
+                        >
+                          Annuler
+                        </button>
+                        <button type="submit" class="btn btn--primary save-btn">
+                          Enregistrer
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Use url_for for static JS files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+  </body>
+</html>

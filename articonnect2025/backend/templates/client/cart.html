@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArtiConnect - Votre Panier</title>
+    <!-- Use url_for for static CSS files -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/cart.css') }}" />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet"
+    />
+    <!-- Modak Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Modak&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="header__logo">
+          <!-- Use url_for for internal link -->
+          <a href="{{ url_for('index') }}">
+            <span class="logo__text">ArtiConnect</span>
+          </a>
+        </div>
+        <nav class="header__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#how-it-works" class="nav__link"
+                >Comment ça marche</a
+              >
+            </li>
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#artisans" class="nav__link"
+                >Pour les artisans</a
+              >
+            </li>
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#clients" class="nav__link"
+                >Pour les clients</a
+              >
+            </li>
+            </li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <!-- Actions dynamically populated by js/main.js -->
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="cart-page">
+      <div class="container">
+        <div class="page-header">
+          <h1>Votre Panier</h1>
+          <p>Vérifiez vos articles et procédez au paiement</p>
+        </div>
+        <div class="cart-content">
+          <div class="cart-items">
+            <div class="cart-header">
+              <span class="item-col">Produit</span>
+              <span class="price-col">Prix unitaire</span>
+              <span class="quantity-col">Quantité</span>
+              <span class="total-col">Total</span>
+              <span class="remove-col"></span>
+            </div>
+            <div class="cart-items-list">
+              <!-- Cart items will be dynamically inserted here by JavaScript -->
+            </div>
+            <div class="cart-actions">
+              <button class="btn btn--outline continue-shopping">
+                <i class="fas fa-arrow-left"></i> Continuer les achats
+              </button>
+              <button class="btn btn--outline clear-cart">
+                <i class="fas fa-trash"></i> Vider le panier
+              </button>
+            </div>
+          </div>
+          <div class="cart-summary">
+            <h2 class="summary-title">Récapitulatif</h2>
+            <div class="summary-details">
+              <div class="summary-row">
+                <span class="summary-label">Sous-total</span>
+                <span class="summary-value">0,00 CAD</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Frais de livraison</span>
+                <span class="summary-value">Calculés à l'étape suivante</span>
+              </div>
+              <div class="summary-row total">
+                <span class="summary-label">Total</span>
+                <span class="summary-value">0,00 CAD</span>
+              </div>
+            </div>
+            <!-- Promo code section removed -->
+            <div class="checkout-btn-wrapper">
+              <!-- Use url_for for internal link -->
+              <a
+                href="{{ url_for('checkout_page') }}"
+                class="btn btn--primary btn--large btn--full"
+                >Suivant</a
+              >
+            </div>
+            <!-- Payment methods and guarantees sections removed as requested -->
+          </div>
+        </div>
+        <!-- Recommended products section removed as requested -->
+      </div>
+    </main>
+
+    <!-- Footer removed -->
+    <!-- Use url_for for static JS files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+  </body>
+</html>

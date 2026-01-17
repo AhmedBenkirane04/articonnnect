@@ -1,0 +1,41 @@
+/* ===== DASHBOARD HEADER STYLES ===== */
+
+/* Dashboard Header Enhancements */
+.dashboard-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo {
+  flex: 0 0 auto;
+}
+
+.header__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* Button spacing */
+.header__actions .btn {
+  margin-left: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dashboard-header .container {
+    padding: 0 15px;
+  }
+
+  .header__actions {
+    margin-left: 10px;
+  }
+
+  .header__actions .btn {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+}

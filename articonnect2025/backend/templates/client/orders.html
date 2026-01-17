@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArtiConnect - Mes Commandes</title>
+    <!-- Use url_for for static CSS files -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/orders.css') }}"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Modak&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="header__logo">
+          <!-- Use url_for for internal link -->
+          <a href="{{ url_for('index') }}">
+            <span class="logo__text">ArtiConnect</span>
+          </a>
+        </div>
+        <nav class="header__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#how-it-works" class="nav__link"
+                >Comment ça marche</a
+              >
+            </li>
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#artisans" class="nav__link"
+                >Pour les artisans</a
+              >
+            </li>
+            <li class="nav__item">
+              <!-- Use url_for for internal link -->
+              <a href="{{ url_for('index') }}#clients" class="nav__link"
+                >Pour les clients</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <!-- Actions dynamically populated by js/main.js -->
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="orders-page">
+      <div class="container">
+        <div class="client-dashboard">
+          <div class="dashboard-sidebar">
+            <div class="user-info">
+              <div class="user-details">
+                <h3 class="user-name">Chargement...</h3>
+                <p class="user-email">Chargement...</p>
+              </div>
+            </div>
+            <nav class="dashboard-nav">
+              <ul class="dashboard-menu">
+                <li class="dashboard-menu-item">
+                  <!-- Use url_for for internal link -->
+                  <a
+                    href="{{ url_for('client_profile_page') }}"
+                    class="dashboard-link"
+                  >
+                    <i class="fas fa-user"></i>
+                    <span>Mon profil</span>
+                  </a>
+                </li>
+                <li class="dashboard-menu-item active">
+                  <!-- Use url_for for internal link -->
+                  <a href="{{ url_for('orders_page') }}" class="dashboard-link">
+                    <i class="fas fa-box"></i>
+                    <span>Mes commandes</span>
+                  </a>
+                </li>
+                <!-- Logout handled by main.js -->
+              </ul>
+            </nav>
+          </div>
+
+          <div class="dashboard-content">
+            <div class="content-header">
+              <h1>Mes commandes</h1>
+              <p>
+                Suivez l'état de vos commandes et consultez votre historique
+                d'achat
+              </p>
+            </div>
+
+            <div class="orders-tabs">
+              <button class="tab-btn active" data-filter="all">
+                Toutes les commandes (?)
+              </button>
+              <button class="tab-btn" data-filter="pending">
+                En attente (?)
+              </button>
+              <button class="tab-btn" data-filter="confirmed">
+                Confirmées (?)
+              </button>
+              <!-- Removed Annulées tab as per request and DB schema -->
+            </div>
+
+            <!-- Removed orders-search section as per request -->
+
+            <div class="orders-list">
+              <!-- Order data will be loaded dynamically -->
+              <div class="order-loading">
+                <p>Chargement de vos commandes...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <!-- Simplified Footer -->
+      <div class="container">
+        <div class="footer__bottom">
+          <p class="footer__copyright">
+            &copy; 2025 ArtiConnect. Tous droits réservés.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Use url_for for static JS files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/orders.js') }}"></script>
+  </body>
+</html>

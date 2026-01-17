@@ -1,0 +1,279 @@
+/* ===== STYLES PAGE DÉTAILS DE COMMANDE ===== */
+
+/* Match other pages */
+.order-detail-container {
+  padding: var(--spacing-6) 0;
+  background-color: var(--color-grey-100);
+  margin-top: calc(
+    var(--header-height) + 2rem
+  ); /* Adding extra space to match other pages */
+  padding-top: 1rem; /* Additional top padding */
+}
+
+.order-detail-container h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-grey-900);
+  margin-bottom: var(--spacing-5);
+  text-align: center;
+}
+
+/* Standard Card Style - Matched to other pages */
+.card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-grey-200);
+  padding: var(--spacing-4);
+  margin-bottom: var(--spacing-5);
+  overflow: hidden;
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: var(--spacing-4);
+  color: var(--color-grey-900);
+  border-bottom: 1px solid var(--color-grey-200);
+  padding-bottom: var(--spacing-3);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Order Summary - Improved layout */
+.order-summary {
+  position: relative;
+}
+
+.order-summary p {
+  margin-bottom: var(--spacing-3);
+  line-height: 1.6;
+  font-size: var(--font-size-base);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.order-summary strong {
+  color: var(--color-grey-700);
+  min-width: 160px;
+  display: inline-block;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Status Badge - Improved styling */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-grey-900); /* Changed for better visibility */
+  text-transform: capitalize;
+  vertical-align: middle;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Status colors using variables from main.css */
+.status-pending {
+  background-color: var(--color-warning);
+}
+.status-confirmé,
+.status-confirmed {
+  background-color: var(--color-success);
+}
+.status-expédiée,
+.status-shipped {
+  background-color: var(--color-info);
+}
+.status-livrée,
+.status-delivered {
+  background-color: var(--color-success);
+}
+.status-annulée,
+.status-cancelled {
+  background-color: var(--color-danger);
+}
+.status-inconnu {
+  background-color: var(--color-grey-500);
+} /* Use a grey variable */
+
+/* Order Items - Enhanced styling */
+.item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-4) 0;
+  border-bottom: 1px solid var(--color-grey-200);
+  gap: var(--spacing-4);
+}
+
+.item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.item:first-child {
+  padding-top: 0;
+}
+
+.item-image {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-right: var(--spacing-4);
+  border: 1px solid var(--color-grey-200);
+  box-shadow: var(--shadow-sm);
+}
+
+.item-info {
+  flex-grow: 1;
+  margin-right: var(--spacing-4);
+}
+
+.item-name {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-1);
+  color: var(--color-grey-800);
+  font-size: var(--font-size-md);
+}
+
+.item-artisan,
+.item-quantity {
+  font-size: var(--font-size-sm);
+  color: var(--color-grey-600);
+  margin-bottom: var(--spacing-1);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.item-artisan i,
+.item-quantity i {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+}
+
+.item-price {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-base);
+  min-width: 100px;
+  text-align: right;
+}
+
+/* Shipping Address - Improved readability */
+.order-shipping p {
+  margin-bottom: var(--spacing-2);
+  line-height: 1.6;
+  color: var(--color-grey-800);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+}
+
+.order-shipping p i {
+  color: var(--color-primary);
+  margin-top: 3px;
+}
+
+.order-shipping p:last-child {
+  margin-bottom: 0;
+}
+
+/* Actions - Better positioning and styling */
+.order-actions {
+  text-align: center;
+  margin-top: var(--spacing-6);
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-3);
+}
+
+.order-actions .btn {
+  min-width: 180px;
+}
+
+/* Responsive adjustments - Improved mobile experience */
+@media (max-width: 768px) {
+  .order-detail-container {
+    padding: var(--spacing-4) 0;
+  }
+
+  .card {
+    padding: var(--spacing-3);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .order-detail-container h1 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .order-summary p {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-1);
+  }
+
+  .order-summary strong {
+    min-width: auto;
+  }
+
+  .item {
+    flex-wrap: wrap;
+    padding: var(--spacing-3) 0;
+    gap: var(--spacing-3);
+  }
+
+  .item-image {
+    width: 60px;
+    height: 60px;
+    margin-right: var(--spacing-3);
+  }
+
+  .item-info {
+    flex-basis: calc(100% - 80px);
+    margin-right: 0;
+  }
+
+  .item-price {
+    margin-top: var(--spacing-2);
+    text-align: left;
+    flex-basis: 100%;
+    font-size: var(--font-size-base);
+  }
+
+  .order-actions {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .order-actions .btn {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+/* Add Page Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeIn 0.3s ease-in-out;
+}

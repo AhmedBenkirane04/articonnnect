@@ -1,0 +1,392 @@
+/* ===== STYLES PAGE COMMANDES CLIENT ===== */
+
+/* Utiliser les styles de la page profil pour la mise en page de base du tableau de bord */
+@import url("profile.css"); /* Importer les styles de mise en page partagés du tableau de bord */
+.orders-page {
+  padding: var(--spacing-6) 0;
+  background-color: var(--color-grey-100);
+  margin-top: calc(
+    var(--header-height) + 2rem
+  ); /* Adding more extra space to ensure content is fully visible */
+  padding-top: 1rem; /* Additional top padding */
+}
+
+/* Surcharges ou ajouts spécifiques pour la page des commandes */
+
+.content-header {
+  margin-bottom: var(--spacing-5);
+}
+.content-header h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-grey-900);
+  margin-bottom: var(--spacing-1);
+}
+.content-header p {
+  color: var(--color-grey-600);
+}
+
+/* Onglets Commandes */
+.orders-tabs {
+  display: flex;
+  gap: var(--spacing-1);
+  margin-bottom: var(--spacing-4);
+  border-bottom: 1px solid var(--color-grey-200);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.tab-btn {
+  padding: var(--spacing-3) var(--spacing-4);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  color: var(--color-grey-600);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  transition: all var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--color-grey-900);
+}
+
+.tab-btn.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+/* Recherche et Filtre */
+.orders-search {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-5);
+  flex-wrap: wrap;
+}
+
+.search-bar {
+  position: relative;
+  flex-grow: 1;
+  min-width: 250px;
+}
+
+.search-bar i {
+  position: absolute;
+  left: var(--spacing-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-grey-500);
+}
+
+.search-bar input {
+  width: 100%;
+  padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-6);
+  border: 1px solid var(--color-grey-300);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+.search-bar input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(74, 111, 165, 0.2);
+  outline: none;
+}
+
+.filter-dropdown {
+  position: relative;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-3);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-grey-300);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-grey-700);
+  cursor: pointer;
+}
+.filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filter-options {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-3);
+  z-index: 10;
+  min-width: 200px;
+  display: none; /* Masqué par défaut, affiché par JS */
+  z-index: 100;
+}
+.filter-dropdown.active .filter-options {
+  /* Ajouter la classe 'active' via JS */
+  display: block;
+}
+
+/* Style pour l'état actif du bouton filtre */
+.filter-dropdown.active .filter-btn {
+  background-color: var(--color-primary-light);
+  color: var(--color-white);
+  border-color: var(--color-primary-light);
+}
+
+.filter-option {
+  display: block;
+  margin-bottom: var(--spacing-2);
+}
+.filter-option:last-child {
+  margin-bottom: 0;
+}
+.filter-option input {
+  margin-right: var(--spacing-2);
+}
+
+/* États sans commandes */
+.no-orders {
+  text-align: center;
+  padding: var(--spacing-8) var(--spacing-4);
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-grey-200);
+}
+
+.no-orders i {
+  font-size: 3rem;
+  color: var(--color-grey-400);
+  margin-bottom: var(--spacing-4);
+}
+
+.no-orders p {
+  color: var(--color-grey-600);
+  margin-bottom: var(--spacing-5);
+  font-size: var(--font-size-md);
+}
+
+.no-orders .btn {
+  display: inline-block;
+  margin-top: var(--spacing-3);
+}
+
+.order-loading {
+  text-align: center;
+  padding: var(--spacing-8);
+  color: var(--color-grey-600);
+}
+
+/* Liste Commandes */
+.orders-list {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.order-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-grey-200);
+  overflow: hidden;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-3) var(--spacing-4);
+  background-color: var(--color-grey-100);
+  border-bottom: 1px solid var(--color-grey-200);
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.order-info .order-number {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-grey-900);
+  margin-right: var(--spacing-3);
+}
+
+.order-info .order-date {
+  font-size: var(--font-size-sm);
+  color: var(--color-grey-600);
+}
+
+.order-status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+}
+
+/* Couleurs de statut */
+.order-status.nouvelle .status-dot {
+  background-color: var(--color-info);
+}
+.order-status.nouvelle .status-text {
+  color: var(--color-info);
+}
+
+.order-status.en-preparation .status-dot {
+  background-color: var(--color-warning);
+}
+.order-status.en-preparation .status-text {
+  color: var(--color-warning);
+}
+
+.order-status.expediee .status-dot {
+  background-color: #9b59b6;
+} /* Violet */
+.order-status.expediee .status-text {
+  color: #9b59b6;
+}
+
+.order-status.livree .status-dot {
+  background-color: var(--color-success);
+}
+.order-status.livree .status-text {
+  color: var(--color-success);
+}
+
+.order-status.annulee .status-dot {
+  background-color: var(--color-danger);
+}
+.order-status.annulee .status-text {
+  color: var(--color-danger);
+}
+
+.order-details {
+  padding: var(--spacing-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+}
+
+.order-products {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.order-products .product-thumbnail {
+  /* Style pour produit individuel dans la liste */
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.product-thumbnail img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-grey-200);
+}
+
+.product-info .product-title {
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-1);
+}
+
+.product-meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-grey-600);
+}
+.product-meta .product-artisan {
+  margin-left: var(--spacing-2);
+  font-style: italic;
+}
+
+.order-total {
+  text-align: right;
+  min-width: 100px; /* S'assurer que le total ne passe pas à la ligne trop facilement */
+}
+
+.order-total .total-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-grey-600);
+  margin-bottom: var(--spacing-1);
+}
+
+.order-total .total-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-grey-900);
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-3) var(--spacing-4);
+  background-color: var(--color-grey-100);
+  border-top: 1px solid var(--color-grey-200);
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+}
+
+.order-delivery {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-grey-700);
+}
+.order-delivery i {
+  color: var(--color-primary);
+}
+
+.order-actions {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+/* Adaptatif */
+@media (max-width: 768px) {
+  .orders-tabs {
+    font-size: var(--font-size-sm);
+  }
+  .tab-btn {
+    padding: var(--spacing-2) var(--spacing-3);
+  }
+  .orders-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .order-header,
+  .order-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .order-status {
+    margin-top: var(--spacing-2);
+  }
+  .order-actions {
+    width: 100%;
+    margin-top: var(--spacing-2);
+  }
+  .order-actions .btn {
+    flex-grow: 1;
+    justify-content: center;
+  }
+}

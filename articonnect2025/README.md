@@ -1,4 +1,4 @@
-# ProjetGLO2005
+# ARTICONNECT2025
 
 Pour faire marcher la base de données sur votre machine suivez les étapes suivantes:
 
@@ -148,3 +148,4 @@ Here's a list of instructions to run the project:
         flask run
         ```
     *   L'application devrait maintenant être accessible dans votre navigateur à l'adresse indiquée (généralement `http://127.0.0.1:5000`).
+
